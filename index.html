@@ -76,7 +76,7 @@
       <section class="slide proposal-slide" id="proposta" aria-roledescription="slide" aria-label="2 de 8: Proposta" hidden>
         <div class="slide-heading"><div class="eyebrow"><span></span> 02 / PROBLEMA E SOLUÇÃO</div><h2>Uma experiência de retirada <em>mais inteligente.</em></h2><p>Conectar o dispenser à experiência digital do visitante.</p></div>
         <div class="proposal-layout">
-          <div class="challenge-panel"><span class="mini-label">O PROBLEMA</span><h3>O que pode melhorar?</h3><ol class="challenge-list">
+          <div class="challenge-panel"><span class="mini-label">O PROBLEMA</span><h3>Qual problema dos dispensers atuais?</h3><ol class="challenge-list">
             <li><span>01</span><div><h4>Desperdício nas porções</h4><p>Uma retirada sem dosagem pode liberar mais doces do que o necessário.</p></div></li>
             <li><span>02</span><div><h4>Higiene no manuseio</h4><p>O contato direto com as mãos dificulta uma retirada mais higiênica.</p></div></li>
             <li><span>03</span><div><h4>Estoque e consumo sem controle</h4><p>A ausência de registros dificulta acompanhar o uso e planejar a reposição.</p></div></li>
@@ -104,13 +104,14 @@
         <div class="drawing-layout">
           <div class="blueprint-panel"><div class="blueprint-topline"><span>DOSE / DESENHO DE CONJUNTO</span><button class="icon-button drawing-expand" type="button" id="expand-drawing" aria-label="Ampliar desenho técnico" title="Ampliar desenho"><svg class="icon"><use href="#i-expand"/></svg></button></div><img src="assets/dispenser-blueprint.svg" alt="Desenho técnico do conjunto e da parte traseira: ESP32 fixado à face externa do suporte de madeira, com conexões aos dois SG90; cotas simbólicas H, diâmetro D e largura L"><div class="blueprint-bottomline"><span>CONJUNTO E MONTAGEM TRASEIRA</span><span>SEM ESCALA <span class="thin-slash">/</span> REV. 01</span></div></div>
           <div class="drawing-legend"><span class="mini-label">LEGENDA DO CONJUNTO</span><ol>
-            <li><span>01</span><div><h4>Reservatórios de PVC</h4><p>Um cano utilizado para formar os dois reservatórios.</p></div><b>2×</b></li>
+            <li><span>01</span><div><h4>Canos de PVC</h4><p>Cada cano tem 16,5 cm de altura e 8,7 cm de diâmetro.</p></div><b>3×</b></li>
             <li><span>02</span><div><h4>Funis e saídas</h4><p>Condução das balas por gravidade.</p></div><b>2×</b></li>
             <li><span>03</span><div><h4>Microservos SG90</h4><p>Acionamento dos mecanismos de liberação.</p></div><b>2×</b></li>
             <li><span>04</span><div><h4>Suporte de madeira</h4><p>Uma tábua sustenta e une os reservatórios.</p></div><b>1×</b></li>
             <li><span>05</span><div><h4>Base de madeira</h4><p>Uma tábua apoia e estabiliza o conjunto.</p></div><b>1×</b></li>
             <li><span>06</span><div><h4>ESP32 na parte traseira</h4><p>Fixado à face externa da madeira e ligado aos dois servos.</p></div><b>1×</b></li>
-          </ol><div class="technical-note"><span class="note-plus">+</span><p><strong>Fixação: 5 parafusos</strong><br>H: altura · ØD: diâmetro · L: largura da base. Cotas simbólicas; medidas físicas ainda não informadas.</p></div></div>
+          </ol></div>
+          <div class="technical-note"><span class="note-plus">+</span><p><strong>Fixação: 5 parafusos</strong> · H: altura do conjunto · ØD: diâmetro do cano · L: largura da base. Cotas simbólicas; altura total e largura da base a confirmar.</p></div>
         </div>
       </section>
 
@@ -129,21 +130,31 @@
       </section>
 
       <section class="slide materials-slide" id="materiais" aria-roledescription="slide" aria-label="7 de 8: Materiais" hidden>
-        <div class="slide-heading"><div class="eyebrow"><span></span> 07 / LISTA DE COMPONENTES</div><h2>O que dá vida ao <em>projeto.</em></h2><p>Os materiais da estrutura e os componentes do circuito de controle.</p></div>
-        <div class="materials-layout"><div class="materials-table-wrap"><div class="materials-lists">
-          <div class="material-group"><div class="material-group-heading"><svg class="icon"><use href="#i-cube"/></svg><span>ESTRUTURA</span><span>01 / MECÂNICA</span></div><table class="materials-table" aria-label="Materiais da estrutura"><thead><tr><th>COMPONENTE</th><th>QTD.</th><th>FUNÇÃO</th></tr></thead><tbody>
-            <tr><td><div class="component-cell"><svg class="icon"><use href="#i-container"/></svg><span>Cano de PVC</span></div></td><td>01</td><td>Formar os dois reservatórios de doces</td></tr>
-            <tr><td><div class="component-cell"><svg class="icon"><use href="#i-container"/></svg><span>Funis</span></div></td><td>02</td><td>Conduzir os doces até as saídas</td></tr>
-            <tr><td><div class="component-cell"><svg class="icon"><use href="#i-cube"/></svg><span>Tábuas de madeira</span></div></td><td>02</td><td>Base e suporte do conjunto</td></tr>
-            <tr><td><div class="component-cell"><svg class="icon"><use href="#i-screw"/></svg><span>Parafusos</span></div></td><td>05</td><td>Fixação das peças da estrutura</td></tr>
-          </tbody></table></div>
-          <div class="material-group"><div class="material-group-heading"><svg class="icon"><use href="#i-chip"/></svg><span>ELETRÔNICA</span><span>02 / CONTROLE</span></div><table class="materials-table" aria-label="Componentes eletrônicos"><thead><tr><th>COMPONENTE</th><th>QTD.</th><th>FUNÇÃO</th></tr></thead><tbody>
-            <tr><td><div class="component-cell"><svg class="icon"><use href="#i-chip"/></svg><span>ESP32<small>Conexão Wi-Fi</small></span></div></td><td>01</td><td>Receber o pedido e controlar os servos</td></tr>
-            <tr><td><div class="component-cell"><svg class="icon"><use href="#i-servo"/></svg><span>Microservos SG90</span></div></td><td>02</td><td>Um servomotor para cada saída</td></tr>
-            <tr><td><div class="component-cell"><svg class="icon"><use href="#i-chip"/></svg><span>Protoboard<small>400 furos</small></span></div></td><td>01</td><td>Organizar as conexões do circuito</td></tr>
-            <tr><td><div class="component-cell"><svg class="icon"><use href="#i-chip"/></svg><span>Jumpers, fiação e conectores</span></div></td><td>cj.</td><td>Interligar os componentes eletrônicos</td></tr>
-          </tbody></table></div>
-        </div><p class="table-footnote">Um cano de PVC é a matéria-prima dos dois reservatórios. Dimensões e especificação da fonte ainda não informadas.</p></div><aside class="materials-summary"><svg class="summary-cube" viewBox="0 0 180 160" fill="none" aria-hidden="true"><path d="m90 14 65 37v72l-65 37-65-37V51L90 14Z" stroke="currentColor"/><path d="m25 51 65 37 65-37M90 88v72M25 88l65 37 65-37M25 105l65 37 65-37M25 70l65 37 65-37" stroke="currentColor" opacity=".35"/><path d="m90 14 65 37-65 37-65-37L90 14Z" fill="currentColor" opacity=".05"/></svg><span class="mini-label">INTEGRAÇÃO FÍSICA</span><h3>Eletrônica<br>+ mecânica.</h3><p>O ESP32 recebe.<br>Os SG90 movimentam.<br>Os funis conduzem.</p><div class="project-cost"><span class="mini-label">VALOR TOTAL DO PROJETO</span><strong><small>R$</small> 96,35</strong></div></aside></div>
+        <div class="slide-heading"><div class="eyebrow"><span></span> 07 / MATERIAIS E INVESTIMENTO</div><h2>O que usamos. <em>Quanto custou.</em></h2><p>Itens comprados, quantidades utilizadas e materiais fornecidos sem custo.</p></div>
+        <div class="budget-layout">
+          <div class="purchase-groups">
+            <section class="purchase-group" aria-labelledby="electronics-materials-title">
+              <h3 class="purchase-group-heading" id="electronics-materials-title"><svg class="icon"><use href="#i-chip"/></svg><span>Eletrônica</span><small>4 materiais</small></h3>
+              <table class="purchase-table" aria-label="Materiais eletrônicos, quantidades utilizadas e valores pagos"><thead><tr><th scope="col">MATERIAL</th><th scope="col">USADO</th><th scope="col">VALOR</th></tr></thead><tbody>
+                <tr><td><div class="purchase-item"><svg class="icon"><use href="#i-chip"/></svg><span>Jumpers macho-fêmea<small>1 kit com 40 jumpers</small></span></div></td><td>Fiação do circuito</td><td class="item-price">R$ 19,00</td></tr>
+                <tr><td><div class="purchase-item"><svg class="icon"><use href="#i-chip"/></svg><span>Protoboard<small>400 furos</small></span></div></td><td>1 unidade</td><td class="item-price">R$ 19,00</td></tr>
+                <tr><td><div class="purchase-item"><svg class="icon"><use href="#i-servo"/></svg><span>Microservos SG90<small>9 gramas · 180 graus · kit com 4</small></span></div></td><td>2 unidades<small>2 do kit não utilizados</small></td><td class="item-price">R$ 40,84</td></tr>
+                <tr><td><div class="purchase-item"><svg class="icon"><use href="#i-chip"/></svg><span>Placa ESP32<small>Microcontrolador com Wi-Fi</small></span></div></td><td>1 unidade</td><td class="item-price">R$ 36,09</td></tr>
+              </tbody></table>
+            </section>
+            <section class="purchase-group" aria-labelledby="structure-materials-title">
+              <h3 class="purchase-group-heading" id="structure-materials-title"><svg class="icon"><use href="#i-container"/></svg><span>Estrutura</span><small>4 materiais</small></h3>
+              <table class="purchase-table" aria-label="Materiais da estrutura, quantidades utilizadas e valores pagos"><thead><tr><th scope="col">MATERIAL</th><th scope="col">USADO</th><th scope="col">VALOR</th></tr></thead><tbody>
+                <tr><td><div class="purchase-item"><svg class="icon"><use href="#i-container"/></svg><span>Funis<small>Saída dos doces · conjunto de 2</small></span></div></td><td>2 unidades</td><td class="item-price">R$ 2,00</td></tr>
+                <tr><td><div class="purchase-item"><svg class="icon"><use href="#i-cube"/></svg><span>Tábua de suporte dos canos<small>Fornecida sem custo</small></span></div></td><td>1 unidade</td><td class="item-price free-price">Grátis</td></tr>
+                <tr><td><div class="purchase-item"><svg class="icon"><use href="#i-cube"/></svg><span>Suporte de madeira<small>Fornecido sem custo</small></span></div></td><td>1 unidade</td><td class="item-price free-price">Grátis</td></tr>
+                <tr><td><div class="purchase-item"><svg class="icon"><use href="#i-container"/></svg><span>Canos de PVC<small>Altura: 16,5 cm<br>Diâmetro: 8,7 cm</small></span></div></td><td>3 unidades</td><td class="item-price free-price">Grátis</td></tr>
+              </tbody></table>
+            </section>
+          </div>
+          <div class="budget-total"><div><span>VALOR TOTAL DO PROJETO</span><p>Inclui o kit completo de 4 servos SG90</p></div><strong>R$ 116,93</strong></div>
+          <p class="purchase-note">Valores dos kits e conjuntos completos. Fixação com 5 parafusos, já indicados no desenho; custo não informado.</p>
+        </div>
       </section>
 
       <section class="slide specifications-slide" id="especificacoes" aria-roledescription="slide" aria-label="8 de 8: Especificações" hidden>
@@ -154,8 +165,8 @@
           <div><dt>Atuadores</dt><dd>2 microservos SG90<span>9 g nominais cada · um por saída</span></dd></div>
           <div><dt>Dispensação</dt><dd>2 canais independentes por gravidade<span>Porção liberada pelo funil, sem contato com as mãos</span></dd></div>
           <div><dt>Referência elétrica</dt><dd>SG90: 4,8 V nominal · fonte de 5 V típica<span>PWM de referência: 50 Hz · GND comum ao ESP32</span></dd></div>
-          <div><dt>Estrutura</dt><dd>PVC, funis e madeira<span>1 cano · 2 funis · 2 tábuas · 5 parafusos</span></dd></div>
-          <div><dt>Valor total do projeto</dt><dd class="spec-cost">R$ 96,35<span>ESP32, 2 SG90, protoboard, jumpers e estrutura</span></dd></div>
+          <div><dt>Estrutura</dt><dd>PVC, funis e madeira<span>3 canos · 2 funis · 2 peças de madeira · 5 parafusos</span></dd></div>
+          <div><dt>Valor total do projeto</dt><dd class="spec-cost">R$ 116,93<span>Compras completas · kit de 4 SG90, com 2 utilizados</span></dd></div>
         </dl></div><div class="closing-card"><div class="closing-graphic"><span class="closing-ring"></span><svg class="icon"><use href="#i-check"/></svg></div><span class="mini-label">DO DIGITAL AO FÍSICO</span><h3>Conectar.<br>Escolher.<br><em>Dispensar.</em></h3><p>Autoatendimento conectado, duas opções de doce e atuação mecânica para uma retirada com menos manuseio.</p><button class="text-button" type="button" data-go="0"><svg class="icon"><use href="#i-repeat"/></svg>Voltar ao início</button></div></div>
       </section>
     </main>
@@ -164,6 +175,6 @@
     <div class="sr-only" id="slide-announcement" aria-live="polite" aria-atomic="true"></div>
   </div>
 
-  <dialog id="drawing-dialog" class="drawing-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><span id="dialog-title">DOSE / DESENHO TÉCNICO</span><button class="icon-button" type="button" id="close-drawing" aria-label="Fechar diagrama"><svg class="icon"><use href="#i-close"/></svg></button></div><img src="assets/dispenser-blueprint.svg" alt="Desenho técnico ampliado do dispenser, sem escala"><p>Reconstrução ilustrativa · cotas simbólicas · medidas físicas a confirmar</p></dialog>
+  <dialog id="drawing-dialog" class="drawing-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><span id="dialog-title">DOSE / DESENHO TÉCNICO</span><button class="icon-button" type="button" id="close-drawing" aria-label="Fechar diagrama"><svg class="icon"><use href="#i-close"/></svg></button></div><img src="assets/dispenser-blueprint.svg" alt="Desenho técnico ampliado do dispenser, sem escala"><p>Reconstrução ilustrativa · cotas simbólicas · altura total e largura da base a confirmar</p></dialog>
 </body>
 </html>

@@ -2,6 +2,8 @@
 
 Abra `index.html` no navegador. A apresentação funciona diretamente da pasta, sem instalação e sem conexão com a internet.
 
+O layout adapta a escala à largura e à altura da janela, com margens maiores e mais espaço entre os elementos. Os materiais aparecem em dois blocos, eletrônica e estrutura, com quantidades, valores e o total separados para facilitar a leitura. Clique em **Apresentar** para aproveitar a tela cheia.
+
 - Os slides avançam automaticamente a cada **20 segundos** e voltam ao início ao terminar. No rodapé, use **Pausar / Continuar** ou escolha um intervalo de **10, 20, 30 ou 40 segundos**.
 - A passagem automática aguarda o fechamento dos diagramas ampliados e o fim da simulação. Também aguarda enquanto a aba está em segundo plano ou a impressão está aberta.
 - Para navegar manualmente, use os capítulos, as setas na parte inferior ou as teclas **← / →**. Cada navegação reinicia o tempo do slide.
@@ -18,7 +20,9 @@ Oito slides sobre visão geral, problema e solução, uso dos dois servos, desen
 
 A capa identifica o Projeto Embarcados, a matéria Sistemas Embarcados, o professor **Breno Lisi Romano** e o **IFSP — Campus São João da Boa Vista**. Grupo: Larissa da Silva Pereira, Adrian Elias Franco, Arthur Cavalari Martins, Cauan Abreu de Almeida e Derek Cazarin da Silva. O logo local em SVG reproduz a referência fornecida e funciona sem internet.
 
-Estrutura confirmada: um cano de PVC utilizado nos dois reservatórios, dois funis, duas tábuas de madeira para base e suporte e cinco parafusos de fixação. Eletrônica: um ESP32 com Wi-Fi, dois microservos SG90, uma protoboard de 400 furos, jumpers, fiação e conectores. Valor total informado: **R$ 96,35**. Dimensões, modelo exato da placa, fonte, pinos e parâmetros reais do firmware não foram informados.
+Estrutura confirmada: três canos de PVC, cada um com 16,5 cm de altura e 8,7 cm de diâmetro, dois funis, uma tábua de suporte dos canos, um suporte de madeira e cinco parafusos de fixação. Eletrônica utilizada: um ESP32 com Wi-Fi, dois microservos SG90, uma protoboard de 400 furos, jumpers, fiação e conectores. Altura total do conjunto, largura da base, modelo exato da placa, fonte, pinos e parâmetros reais do firmware não foram informados.
+
+Compras: kit de 40 jumpers macho-fêmea — R$ 19,00; protoboard de 400 furos — R$ 19,00; kit de 4 microservos SG90 de 9 g e 180 graus — R$ 40,84, com somente 2 utilizados; placa ESP32 — R$ 36,09; conjunto de 2 funis — R$ 2,00. Tábua, suporte de madeira e os três canos de PVC foram fornecidos sem custo. Total das compras: **R$ 116,93**, incluindo o kit completo de quatro servos. A quantidade de jumpers utilizada e o custo dos cinco parafusos não foram informados.
 
 Montagem prevista: o ESP32 fica preso à face externa traseira do suporte de madeira, com conexões de controle para os dois SG90. O render apresenta essa posição em perspectiva traseira e o desenho técnico mostra a instalação. Os fios ilustram controle e referência comum; a alimentação dos servos permanece separada, conforme o diagrama eletrônico. Não foram definidos números de GPIO ou pontos de fixação dimensionados.
 
