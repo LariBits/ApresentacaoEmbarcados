@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" role="img" aria-labelledby="title desc">
+  <title id="title">Desenho técnico do dispenser de balas</title>
+  <desc id="desc">Vista frontal esquemática do dispenser. Um cano de PVC fornece o material dos dois reservatórios; dois funis conduzem os doces; dois microservos SG90 controlam as saídas. Duas tábuas de madeira formam o suporte vertical e a base, com cinco parafusos de fixação. As cotas H, D e L são simbólicas, sem escala ou dimensões medidas.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#9bb0bf" stroke-width=".45" opacity=".09"/></pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#c6d3db" stroke-width=".7" opacity=".3"/></pattern>
+    <linearGradient id="cylinder" x1="0" x2="1"><stop stop-color="#20303c" stop-opacity=".1"/><stop offset=".24" stop-color="#a2b4bf" stop-opacity=".065"/><stop offset=".7" stop-color="#14232d" stop-opacity=".08"/><stop offset="1" stop-color="#a2b4bf" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="funnel" x1="0" x2="1"><stop stop-color="#c9d3da" stop-opacity=".14"/><stop offset=".55" stop-color="#c9d3da" stop-opacity=".025"/><stop offset="1" stop-color="#c9d3da" stop-opacity=".09"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 7 7" refX="3.5" refY="3.5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M7 0L0 3.5 7 7" fill="none" stroke="#7b909f" stroke-width=".8"/></marker>
+    <style>
+      .edge{stroke:#c8d5dd;stroke-width:1.45;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .detail{stroke:#718695;stroke-width:.85;fill:none;stroke-linejoin:round}
+      .hidden{stroke:#708898;stroke-width:.75;stroke-dasharray:5 5;fill:none;opacity:.7}
+      .axis{stroke:#6e8798;stroke-width:.65;stroke-dasharray:11 4 2 4;fill:none;opacity:.45}
+      .dim{stroke:#718795;stroke-width:.7;fill:none}
+      .leader{stroke:#b3826b;stroke-width:1;fill:none}
+      .label{font-family:'IBM Plex Mono',Consolas,monospace;font-size:10px;letter-spacing:1.5px;fill:#859aaa}
+      .number{font-family:'IBM Plex Mono',Consolas,monospace;font-size:10px;letter-spacing:.2px;fill:#e58f6c;text-anchor:middle}
+      .measure{font-family:'IBM Plex Mono',Consolas,monospace;font-size:12px;letter-spacing:1px;fill:#8fa4b3}
+      .dot{fill:#e58f6c}
+    </style>
+  </defs>
+  <rect width="760" height="620" fill="url(#grid)"/>
+  <!-- Drafting frame and datum -->
+  <g class="detail" opacity=".5"><path d="M27 49V27H49M711 27H733V49M733 571V593H711M49 593H27V571"/><path d="M20 310H34M726 310H740M380 20V34M380 586V600"/></g>
+  <text x="45" y="55" class="label">ELEVAÇÃO FRONTAL</text>
+  <text x="715" y="55" class="label" text-anchor="end">A—A</text>
+  <path d="M380 72V543M148 510H608" class="axis"/>
+  <path d="M289 89V473M471 89V473" class="axis"/>
+  <!-- 04: vertical wooden support board, shown behind the reservoirs -->
+  <path d="M340 257H420V489H340Z" fill="#172630" stroke="#677f8f" stroke-width="1"/>
+  <path d="M340 257L346 251H426V483L420 489V257ZM420 257L426 251" fill="#1c2c36" class="detail"/>
+  <path d="M348 286V455M353 388V456M413 286V455" class="detail" opacity=".18"/>
+  <g fill="#13202a" stroke="#8b9fad" stroke-width=".8"><circle cx="353" cy="271" r="3"/><circle cx="407" cy="271" r="3"/><circle cx="353" cy="465" r="3"/><circle cx="407" cy="465" r="3"/></g>
+  <path d="M351 271H355M405 271H409M351 465H355M405 465H409" class="detail"/>
+  <!-- 05: wooden base, with the fifth fixing screw -->
+  <path d="M288 480L323 465H437L472 480L492 511L468 538H292L268 511Z" fill="url(#hatch)" class="edge"/>
+  <path d="M268 511V522L292 549H468L492 522V511M292 538V549M468 538V549" class="edge"/>
+  <path d="M277 512L299 531H461L483 512M298 486L325 473H435L461 486" class="detail"/>
+  <path d="M340 489H420M340 486H420" class="detail"/>
+  <circle cx="380" cy="524" r="3" fill="#13202a" stroke="#8b9fad" stroke-width=".8"/>
+  <path d="M378 524H382" class="detail"/>
+  <!-- 01: left PVC reservoir, cut from the supplied pipe -->
+  <path d="M210 134V320Q289 343 368 320V134" fill="url(#cylinder)" class="edge"/>
+  <ellipse cx="289" cy="134" rx="79" ry="20" fill="#14212a" class="edge"/>
+  <ellipse cx="289" cy="134" rx="73" ry="15" class="detail"/>
+  <path d="M216 138V315M362 138V315" class="detail" opacity=".7"/>
+  <path d="M210 320Q289 297 368 320" class="hidden"/>
+  <path d="M220 199L351 159M220 249L356 207M220 299L356 257" class="detail" opacity=".22"/>
+  <!-- Left collar, hopper and outlet -->
+  <path d="M207 318Q289 344 371 318V331Q289 358 207 331Z" fill="url(#funnel)" class="edge"/>
+  <path d="M213 333L275 410V447Q289 452 303 447V410L365 333" fill="url(#funnel)" class="edge"/>
+  <path d="M275 410Q289 416 303 410M275 442Q289 448 303 442M275 447Q289 442 303 447" class="detail"/>
+  <path d="M221 342L283 405M357 342L297 405" class="detail" opacity=".48"/>
+  <!-- 01: right PVC reservoir, cut from the same supplied pipe -->
+  <path d="M392 134V320Q471 343 550 320V134" fill="url(#cylinder)" class="edge"/>
+  <ellipse cx="471" cy="134" rx="79" ry="20" fill="#14212a" class="edge"/>
+  <ellipse cx="471" cy="134" rx="73" ry="15" class="detail"/>
+  <path d="M398 138V315M544 138V315" class="detail" opacity=".7"/>
+  <path d="M392 320Q471 297 550 320" class="hidden"/>
+  <path d="M402 199L533 159M402 249L538 207M402 299L538 257" class="detail" opacity=".22"/>
+  <!-- Right collar, hopper and outlet -->
+  <path d="M389 318Q471 344 553 318V331Q471 358 389 331Z" fill="url(#funnel)" class="edge"/>
+  <path d="M395 333L457 410V447Q471 452 485 447V410L547 333" fill="url(#funnel)" class="edge"/>
+  <path d="M457 410Q471 416 485 410M457 442Q471 448 485 442M457 447Q471 442 485 447" class="detail"/>
+  <path d="M403 342L465 405M539 342L479 405" class="detail" opacity=".48"/>
+  <!-- Servo housings and mechanical gates -->
+  <g stroke="#e58f6c" stroke-width="1.1" fill="#342c29">
+    <path d="M245 391H273V419H245Z"/><path d="M427 391H455V419H427Z"/>
+    <path d="M241 398H245V413H241ZM273 398H277V413H273Z" fill="none"/>
+    <path d="M423 398H427V413H423ZM455 398H459V413H455Z" fill="none"/>
+  </g>
+  <g class="detail"><path d="M251 396H267V413H251Z M433 396H449V413H433Z"/><circle cx="259" cy="402" r="4"/><circle cx="441" cy="402" r="4"/></g>
+  <path d="M259 402H290M441 402H472" stroke="#e58f6c" stroke-width="2" fill="none"/>
+  <circle cx="289" cy="402" r="2.5" fill="#e58f6c"/><circle cx="471" cy="402" r="2.5" fill="#e58f6c"/>
+  <path d="M249 419C246 438 309 451 339 462M431 419C433 435 418 443 420 462" class="leader" opacity=".6"/>
+  <!-- Symbolic dimensions: geometry is illustrative, without measured dimensions -->
+  <g class="dim"><path d="M194 114H149M250 549H149M210 107V84M368 107V84M268 554V575M492 554V575"/><path d="M159 120V543" marker-start="url(#arrow)" marker-end="url(#arrow)"/><path d="M216 92H362" marker-start="url(#arrow)" marker-end="url(#arrow)"/><path d="M274 568H486" marker-start="url(#arrow)" marker-end="url(#arrow)"/></g>
+  <text x="147" y="332" class="measure" transform="rotate(-90 147 332)">H</text>
+  <rect x="271" y="81" width="37" height="20" fill="#101820"/>
+  <text x="289" y="96" class="measure" text-anchor="middle">ØD</text>
+  <rect x="367" y="558" width="26" height="20" fill="#101820"/>
+  <text x="380" y="573" class="measure" text-anchor="middle">L</text>
+  <!-- Numbered parts, matched to slide legend -->
+  <g class="leader"><path d="M529 211H579L601 190H643"/><path d="M519 359H580L602 340H643"/><path d="M446 406H583L603 396H643"/><path d="M405 468H590L607 451H643"/><path d="M476 520H603L617 508H643"/></g>
+  <g class="dot"><circle cx="529" cy="211" r="2.5"/><circle cx="519" cy="359" r="2.5"/><circle cx="446" cy="406" r="2.5"/><circle cx="405" cy="468" r="2.5"/><circle cx="476" cy="520" r="2.5"/></g>
+  <g fill="#101820" stroke="#ae7963" stroke-width=".8"><circle cx="658" cy="190" r="14"/><circle cx="658" cy="340" r="14"/><circle cx="658" cy="396" r="14"/><circle cx="658" cy="451" r="14"/><circle cx="658" cy="508" r="14"/></g>
+  <g class="number"><text x="658" y="194">01</text><text x="658" y="344">02</text><text x="658" y="400">03</text><text x="658" y="455">04</text><text x="658" y="512">05</text></g>
+  <text x="45" y="580" class="label">COTAS SIMBÓLICAS · SEM ESCALA</text>
+  <text x="715" y="580" class="label" text-anchor="end">DISPENSER / REV. 01</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Fluxo de pedido por QR Code e Wi-Fi para o dispenser</title>
+  <desc id="desc">O visitante escaneia um QR Code com o celular e escolhe o doce. O pedido segue pela rede Wi-Fi até o ESP32, que comanda o microservo SG90 A ou B para abrir a saída correspondente. O desenho do QR Code é apenas um símbolo ilustrativo. A referência elétrica indica alimentação regulada de 5 volts para os servos e GND comum com o controlador; os sinais PWM do ESP32 têm lógica de 3,3 volts.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="#e8a080" stroke-width="1.1"/>
+    </marker>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#38424c" opacity=".45"/></pattern>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#eef0ee}
+      .label{font-size:10px;letter-spacing:1.5px;fill:#91a0ab}
+      .name{font-size:17px;font-weight:600}
+      .detail{font-size:11px;fill:#a1acb5}
+      .signal{fill:none;stroke:#e8a080;stroke-width:1.5;marker-end:url(#arrow)}
+      .outline{fill:#141e28;stroke:#38424c;stroke-width:1}
+    </style>
+  </defs>
+  <rect x="12" y="34" width="976" height="339" fill="url(#dots)"/>
+  <text class="label" x="26" y="24">QR CODE → WI-FI → ESP32 → ATUAÇÃO</text>
+  <text class="label" x="974" y="24" text-anchor="end">02 DOCES / 02 CANAIS</text>
+
+  <!-- Símbolo de acesso pelo celular; não contém um QR Code de serviço. -->
+  <rect class="outline" x="26" y="116" width="177" height="178" rx="4"/>
+  <rect x="26" y="116" width="3" height="178" fill="#e8a080"/>
+  <circle cx="45" cy="138" r="3" fill="#e8a080"/>
+  <text class="label" x="57" y="142">VISITANTE</text>
+  <rect x="45" y="160" width="58" height="95" rx="7" fill="#0f171e" stroke="#778a95" stroke-width="1.3"/>
+  <path d="M66 168h16M69 247h10" stroke="#71858f" stroke-width="1.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#e8a080" stroke-width="1.6">
+    <rect x="55" y="184" width="12" height="12"/><rect x="80" y="184" width="12" height="12"/><rect x="55" y="209" width="12" height="12"/>
+    <path d="M59 188h4v4h-4zM84 188h4v4h-4zM59 213h4v4h-4zM77 209h8v5h7v7M73 201v7m7-7h12M73 217v7m6-3h5"/>
+  </g>
+  <text class="name" x="118" y="186">QR Code</text>
+  <text class="detail" x="118" y="208">Escanear e</text><text class="detail" x="118" y="224">escolher doce</text>
+  <text class="detail" x="45" y="278">Pedido pelo celular</text>
+  <path class="signal" d="M203 205H246"/>
+
+  <!-- A rede transporta a solicitação; não pressupõe servidor ou protocolo. -->
+  <text class="label" x="298" y="136" text-anchor="middle">REDE WI-FI</text>
+  <circle cx="298" cy="205" r="34" fill="#18252d" stroke="#384b56"/>
+  <g fill="none" stroke="#e8a080" stroke-width="1.8" stroke-linecap="round"><path d="M279 198a27 27 0 0 1 38 0M285 205a18 18 0 0 1 26 0M292 212a9 9 0 0 1 12 0"/></g>
+  <circle cx="298" cy="220" r="2.5" fill="#e8a080"/>
+  <text class="detail" x="298" y="271" text-anchor="middle">Pedido enviado ao ESP32</text>
+  <path class="signal" d="M349 205H400"/>
+
+  <!-- Controlador ESP32 e sinais independentes para os SG90. -->
+  <g transform="translate(183 0)">
+    <rect x="233" y="91" width="170" height="214" rx="6" fill="#18252d" stroke="#52626d"/>
+    <g fill="#667781" stroke="#101820" stroke-width="1">
+      <path d="M220 118h17v8h-17z M220 142h17v8h-17z M220 166h17v8h-17z M220 190h17v8h-17z M220 214h17v8h-17z M220 238h17v8h-17z M220 262h17v8h-17z"/>
+      <path d="M399 118h17v8h-17z M399 142h17v8h-17z M399 166h17v8h-17z M399 190h17v8h-17z M399 214h17v8h-17z M399 238h17v8h-17z M399 262h17v8h-17z"/>
+    </g>
+    <g fill="none" stroke="#3b515d" stroke-width="1">
+      <path d="M237 146h16l14 14v16M237 170h20v24h24M237 218h22l19-19M237 242h14l18-18M400 170h-21l-14 14M400 218h-19v-18M400 242h-15l-20-21"/>
+      <circle cx="251" cy="259" r="3"/><circle cx="385" cy="284" r="3"/>
+    </g>
+    <rect x="254" y="109" width="128" height="38" rx="2" fill="#101820" stroke="#3b515d"/>
+    <path d="M264 138v-20h13v20h13v-20h13v20h13v-20h13v20h13v-20h13v20h17" fill="none" stroke="#7c8b92" stroke-width="1.2"/>
+    <rect x="276" y="165" width="85" height="72" rx="3" fill="#0e171e" stroke="#586772"/>
+    <text x="318.5" y="198" text-anchor="middle" font-size="22" font-weight="600">ESP32</text>
+    <text x="318.5" y="220" text-anchor="middle" class="detail">Microcontrolador</text>
+    <text x="318" y="269" text-anchor="middle" font-size="11">GPIO · firmware</text>
+    <circle cx="253" cy="284" r="2.5" fill="#e8a080"/>
+    <text class="detail" x="267" y="288">Seleciona o canal</text>
+  </g>
+  <path class="signal" d="M599 170H632V136H681"/><path class="signal" d="M599 218H632V271H681"/>
+  <text x="639" y="124" font-size="10">PWM A</text><text x="639" y="296" font-size="10">PWM B</text>
+
+  <g>
+    <rect class="outline" x="687" y="88" width="151" height="96" rx="4"/>
+    <text class="label" x="705" y="110">ATUADOR 01</text><text class="name" x="705" y="135">SG90 · A</text><text class="detail" x="705" y="157">Abre a saída A</text>
+    <circle cx="814" cy="110" r="6" fill="none" stroke="#e8a080"/><path d="M814 103v14M807 110h14" stroke="#e8a080" stroke-width="1"/>
+  </g>
+  <g>
+    <rect class="outline" x="687" y="223" width="151" height="96" rx="4"/>
+    <text class="label" x="705" y="245">ATUADOR 02</text><text class="name" x="705" y="270">SG90 · B</text><text class="detail" x="705" y="292">Abre a saída B</text>
+    <circle cx="814" cy="245" r="6" fill="none" stroke="#e8a080"/><path d="M814 238v14M807 245h14" stroke="#e8a080" stroke-width="1"/>
+  </g>
+  <path class="signal" d="M838 136H897"/><path class="signal" d="M838 271H897"/>
+  <g fill="none" stroke="#8c9da7" stroke-width="1.2"><path d="M911 110h48v25l-18 15v14h-12v-14l-18-15z"/><path d="M911 245h48v25l-18 15v14h-12v-14l-18-15z"/></g>
+  <path d="M935 121v14M932 132l3 3 3-3M935 256v14M932 267l3 3 3-3" fill="none" stroke="#e8a080"/>
+  <text class="detail" x="935" y="182" text-anchor="middle">Doce A</text><text class="detail" x="935" y="317" text-anchor="middle">Doce B</text>
+
+  <!-- Orientação elétrica de integração, sem afirmar a fonte do protótipo. -->
+  <path d="M501 305V346M762 319V346H501M852 184V346H762M838 172H852" fill="none" stroke="#687b88" stroke-dasharray="4 4" stroke-width="1"/>
+  <circle cx="501" cy="346" r="2.5" fill="#91a0ab"/><circle cx="762" cy="346" r="2.5" fill="#91a0ab"/>
+  <path d="M501 346v8m-7 0h14m-11 4h8m-5 4h2" fill="none" stroke="#91a0ab"/>
+  <text class="detail" x="519" y="367">GND comum · fonte de 5 V para servos: referência de integração</text>
+  <path d="M26 389H974" stroke="#38424c"/>
+  <text class="detail" x="26" y="410">Celular → escolha do doce → pedido via Wi-Fi → abertura do canal escolhido.</text>
+  <text class="detail" x="974" y="410" text-anchor="end">PWM: 3,3 V · alimentação dos servos separada</text>
+</svg>
