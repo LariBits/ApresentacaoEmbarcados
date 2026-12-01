@@ -20,6 +20,7 @@
     <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
     <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 8M19 3v5h-5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 8a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r=".8"/></symbol>
@@ -52,25 +53,22 @@
 
     <main class="slide-viewport" id="slide-viewport" aria-roledescription="carrossel" aria-label="Apresentação do dispenser de balas">
       <section class="slide hero-slide active" id="visao-geral" aria-roledescription="slide" aria-label="1 de 8: Visão geral">
+        <div class="cover-academic-header">
+          <div class="cover-academic-title"><div class="eyebrow"><span></span> PROJETO EMBARCADOS</div><p class="cover-course">Matéria: <strong>Sistemas Embarcados</strong></p><p class="cover-professor">Professor: <strong>Breno Lisi Romano</strong></p></div>
+          <img class="college-logo" src="assets/ifsp-sao-joao.svg" alt="Instituto Federal de São Paulo — Campus São João da Boa Vista">
+        </div>
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> SISTEMAS EMBARCADOS NA PRÁTICA</div>
           <h1>Dispenser<br>de <span>balas.</span></h1>
-          <p class="hero-tagline">Escolha no celular.<br>Retire sem contato com as mãos.</p>
           <p class="hero-description">Pedido por QR Code, comunicação via Wi-Fi e duas opções de doce. Um ESP32 controla dois SG90 para liberar a escolha do visitante.</p>
-          <button type="button" class="primary-button" data-go="1">Conheça o projeto<svg class="icon"><use href="#i-arrow"/></svg></button>
-          <div class="hero-metrics">
-            <div><span class="metric-number">01</span><span>ESP32</span></div>
-            <div><span class="metric-number">02</span><span>MICROSERVOS SG90</span></div>
-            <div><span class="metric-number">02</span><span>CANAIS DE SAÍDA</span></div>
-          </div>
+          <div class="project-team"><span class="mini-label">GRUPO</span><ul><li>Larissa da Silva Pereira</li><li>Adrian Elias Franco</li><li>Arthur Cavalari Martins</li><li>Cauan Abreu de Almeida</li><li>Derek Cazarin da Silva</li></ul></div>
         </div>
         <div class="hero-visual technical-grid">
-          <div class="visual-topline"><span>FIG. 01 — CONJUNTO MONTADO</span><span class="crosshair">+</span></div>
+          <div class="visual-topline"><span>FIG. 01 — MONTAGEM / VISTA TRASEIRA</span><span class="crosshair">+</span></div>
           <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
           <div class="visual-axis axis-horizontal"></div><div class="visual-axis axis-vertical"></div>
-          <img class="product-render" src="assets/dispenser-render.svg" alt="Representação do dispenser: dois reservatórios pretos, funis claros, dois servos e base de apoio">
+          <img class="product-render" src="assets/dispenser-render.svg" alt="Vista traseira do dispenser: ESP32 fixado na face externa do suporte de madeira, conectado aos dois microservos SG90">
           <div class="product-callout callout-top"><span class="callout-number">01</span><div>Reservatórios duplos<small>ARMAZENAMENTO</small></div></div>
-          <div class="product-callout callout-bottom"><span class="callout-number">02</span><div>Atuação independente<small>CONTROLE POR SERVO</small></div></div>
+          <div class="product-callout callout-bottom"><span class="callout-number">06</span><div>ESP32 no suporte<small>FACE EXTERNA · TRASEIRA</small></div></div>
           <div class="visual-bottomline"><span>VISTA ILUSTRATIVA <span class="thin-slash">/</span> SEM ESCALA</span><span class="axis-mark">X <span>↗</span> Y</span></div>
         </div>
       </section>
@@ -91,7 +89,7 @@
       <section class="slide project-slide" id="o-projeto" aria-roledescription="slide" aria-label="3 de 8: O projeto" hidden>
         <div class="slide-heading"><div class="eyebrow"><span></span> 03 / CONCEITO E CONSTRUÇÃO</div><h2>Dois doces. <em>Duas saídas.</em></h2><p>Um reservatório e um servomotor para cada opção escolhida pelo usuário.</p></div>
         <div class="project-layout">
-          <div class="project-illustration technical-grid"><span class="panel-overline">PVC + FUNIS + MADEIRA</span><img src="assets/dispenser-render.svg" alt="Dispenser com dois reservatórios de PVC, funis e estrutura de apoio em madeira"><div class="drawing-caption">Reconstrução ilustrativa a partir das fotos do projeto.</div></div>
+          <div class="project-illustration technical-grid"><span class="panel-overline">MONTAGEM TRASEIRA / ESP32 + SERVOS</span><img src="assets/dispenser-render.svg" alt="ESP32 na parte traseira externa da madeira, com ligações de controle para os dois servos do dispenser"><div class="drawing-caption">Montagem prevista: ESP32 preso à madeira, pelo lado externo traseiro.</div></div>
           <div class="project-details">
             <div class="objective"><span class="mini-label">POR QUE DOIS SERVOS?</span><h3>Escolhas separadas.<br>Controle independente.</h3><p>Cada SG90 controla a saída de um reservatório. O ESP32 aciona somente o servo do doce selecionado no celular.</p></div>
             <div class="component-feature"><span class="feature-icon"><svg class="icon"><use href="#i-container"/></svg></span><div><h4>Dois tipos de doce</h4><p>O visitante escolhe entre os dois reservatórios.</p></div><span class="feature-index">01</span></div>
@@ -102,15 +100,16 @@
       </section>
 
       <section class="slide drawing-slide" id="desenho-tecnico" aria-roledescription="slide" aria-label="4 de 8: Desenho técnico" hidden>
-        <div class="slide-heading"><div class="eyebrow"><span></span> 04 / DOCUMENTAÇÃO MECÂNICA</div><h2>A forma segue a <em>função.</em></h2><p>Vista frontal do conjunto: reservatórios de PVC, funis, servos e apoio em madeira.</p></div>
+        <div class="slide-heading"><div class="eyebrow"><span></span> 04 / DOCUMENTAÇÃO MECÂNICA</div><h2>A forma segue a <em>função.</em></h2><p>Conjunto e montagem traseira: ESP32 fixado à madeira e conectado aos dois servos.</p></div>
         <div class="drawing-layout">
-          <div class="blueprint-panel"><div class="blueprint-topline"><span>DOSE / DESENHO DE CONJUNTO</span><button class="icon-button drawing-expand" type="button" id="expand-drawing" aria-label="Ampliar desenho técnico" title="Ampliar desenho"><svg class="icon"><use href="#i-expand"/></svg></button></div><img src="assets/dispenser-blueprint.svg" alt="Desenho técnico frontal com reservatórios, funis, servos, suporte e base; cotas simbólicas H, diâmetro D e largura L"><div class="blueprint-bottomline"><span>VISTA FRONTAL</span><span>SEM ESCALA <span class="thin-slash">/</span> REV. 01</span></div></div>
+          <div class="blueprint-panel"><div class="blueprint-topline"><span>DOSE / DESENHO DE CONJUNTO</span><button class="icon-button drawing-expand" type="button" id="expand-drawing" aria-label="Ampliar desenho técnico" title="Ampliar desenho"><svg class="icon"><use href="#i-expand"/></svg></button></div><img src="assets/dispenser-blueprint.svg" alt="Desenho técnico do conjunto e da parte traseira: ESP32 fixado à face externa do suporte de madeira, com conexões aos dois SG90; cotas simbólicas H, diâmetro D e largura L"><div class="blueprint-bottomline"><span>CONJUNTO E MONTAGEM TRASEIRA</span><span>SEM ESCALA <span class="thin-slash">/</span> REV. 01</span></div></div>
           <div class="drawing-legend"><span class="mini-label">LEGENDA DO CONJUNTO</span><ol>
             <li><span>01</span><div><h4>Reservatórios de PVC</h4><p>Um cano utilizado para formar os dois reservatórios.</p></div><b>2×</b></li>
             <li><span>02</span><div><h4>Funis e saídas</h4><p>Condução das balas por gravidade.</p></div><b>2×</b></li>
             <li><span>03</span><div><h4>Microservos SG90</h4><p>Acionamento dos mecanismos de liberação.</p></div><b>2×</b></li>
             <li><span>04</span><div><h4>Suporte de madeira</h4><p>Uma tábua sustenta e une os reservatórios.</p></div><b>1×</b></li>
             <li><span>05</span><div><h4>Base de madeira</h4><p>Uma tábua apoia e estabiliza o conjunto.</p></div><b>1×</b></li>
+            <li><span>06</span><div><h4>ESP32 na parte traseira</h4><p>Fixado à face externa da madeira e ligado aos dois servos.</p></div><b>1×</b></li>
           </ol><div class="technical-note"><span class="note-plus">+</span><p><strong>Fixação: 5 parafusos</strong><br>H: altura · ØD: diâmetro · L: largura da base. Cotas simbólicas; medidas físicas ainda não informadas.</p></div></div>
         </div>
       </section>
@@ -118,14 +117,14 @@
       <section class="slide electronics-slide" id="eletronica" aria-roledescription="slide" aria-label="5 de 8: Eletrônica" hidden>
         <div class="slide-heading"><div class="eyebrow"><span></span> 05 / ARQUITETURA DO SISTEMA</div><h2>Do celular ao ESP32. <em>Via Wi-Fi.</em></h2><p>O pedido digital se transforma no movimento do servomotor correspondente.</p></div>
         <div class="architecture-panel"><div class="blueprint-topline"><span>DIAGRAMA FUNCIONAL / PEDIDO E ATUAÇÃO</span><span class="diagram-status"><i></i> WI-FI<button class="icon-button" type="button" id="expand-electronics" aria-label="Ampliar diagrama eletrônico" title="Ampliar diagrama"><svg class="icon"><use href="#i-expand"/></svg></button></span></div><img src="assets/control-diagram.svg" alt="Fluxo: visitante acessa pelo QR Code no celular, pedido segue pela rede Wi-Fi ao ESP32, que controla os microservos SG90 A e B"></div>
-        <div class="architecture-notes"><div><span class="small-number">01 / CONECTAR</span><h4>QR Code e rede Wi-Fi</h4><p>O celular acessa a escolha do doce, e o pedido chega ao ESP32 pela rede.</p></div><div><span class="small-number">02 / CONTROLAR</span><h4>Do pedido ao sinal PWM</h4><p>O firmware seleciona o SG90 correto e comanda a abertura da saída.</p></div><div><span class="small-number">03 / INTERLIGAR</span><h4>Protoboard e jumpers</h4><p>Conexões do circuito, energia compatível com os servos e GND comum.</p></div></div>
+        <div class="architecture-notes"><div><span class="small-number">01 / CONECTAR</span><h4>QR Code e rede Wi-Fi</h4><p>O celular acessa a escolha do doce, e o pedido chega ao ESP32 pela rede.</p></div><div><span class="small-number">02 / CONTROLAR</span><h4>Do pedido ao sinal PWM</h4><p>O firmware seleciona o SG90 correto e comanda a abertura da saída.</p></div><div><span class="small-number">03 / MONTAR</span><h4>ESP32 externo, na traseira</h4><p>Fixado à madeira; jumpers ligam os dois servos ao controle e ao GND comum.</p></div></div>
       </section>
 
       <section class="slide operation-slide" id="funcionamento" aria-roledescription="slide" aria-label="6 de 8: Funcionamento" hidden>
         <div class="slide-heading"><div class="eyebrow"><span></span> 06 / SEQUÊNCIA DE OPERAÇÃO</div><h2>Escaneie. Escolha. <em>Retire.</em></h2><p>Quatro passos conectam o visitante ao mecanismo de dispensação.</p></div>
         <div class="operation-layout">
           <div class="sequence"><div class="sequence-step" data-stage="0"><span class="step-number">01</span><div><h3>Escanear o QR Code</h3><p>O visitante usa o celular para acessar o pedido e escolher um dos dois doces.</p></div><span class="step-indicator"></span></div><div class="sequence-step" data-stage="1"><span class="step-number">02</span><div><h3>Enviar o pedido via Wi-Fi</h3><p>A escolha chega ao ESP32 pela rede, indicando qual saída deve ser acionada.</p></div><span class="step-indicator"></span></div><div class="sequence-step" data-stage="2"><span class="step-number">03</span><div><h3>Acionar o servo escolhido</h3><p>O microcontrolador movimenta o SG90 do reservatório correspondente.</p></div><span class="step-indicator"></span></div><div class="sequence-step" data-stage="3"><span class="step-number">04</span><div><h3>Abrir a saída e liberar o doce</h3><p>A porção desce pelo funil, sem contato com as mãos. O mecanismo fecha ao fim do ciclo.</p></div><span class="step-indicator"></span></div></div>
-          <div class="simulation-panel technical-grid"><span class="panel-overline">DEMONSTRAÇÃO DO CICLO</span><div class="channel-selector" role="group" aria-label="Selecionar canal da simulação"><button type="button" class="selected" data-channel="A" aria-pressed="true">CANAL A</button><button type="button" data-channel="B" aria-pressed="false">CANAL B</button></div><div class="simulation-art"><div class="sim-reservoir"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="sim-funnel"></div><div class="sim-gate"></div><div class="sim-nozzle"></div><div class="falling-candy"></div><div class="sim-tray"></div><span class="sim-servo"><svg class="icon"><use href="#i-servo"/></svg><small>SERVO <b id="servo-label">A</b></small></span></div><div class="simulation-state"><span class="status-dot"></span><span id="simulation-state" aria-live="polite">Aguardando comando</span></div><button type="button" id="simulate-button" class="primary-button"><svg class="icon"><use href="#i-play"/></svg>Simular dispensação</button><p class="simulation-caption">Animação conceitual · tempos e posições ilustrativos</p></div>
+          <div class="simulation-panel technical-grid"><span class="panel-overline">DEMONSTRAÇÃO DO CICLO</span><div class="simulation-channel">CANAL A</div><div class="simulation-art"><div class="sim-reservoir"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="sim-funnel"></div><div class="sim-gate"></div><div class="sim-nozzle"></div><div class="falling-candy"></div><div class="sim-tray"></div><span class="sim-servo"><svg class="icon"><use href="#i-servo"/></svg><small>SERVO <b id="servo-label">A</b></small></span></div><div class="simulation-state"><span class="status-dot"></span><span id="simulation-state" aria-live="polite">Aguardando comando</span></div><button type="button" id="simulate-button" class="primary-button"><svg class="icon"><use href="#i-play"/></svg>Simular dispensação</button><p class="simulation-caption">Animação conceitual · tempos e posições ilustrativos</p></div>
         </div>
       </section>
 
@@ -161,7 +160,7 @@
       </section>
     </main>
 
-    <footer class="presentation-footer"><div class="slide-counter"><span id="current-slide">01</span><span class="counter-divider">/</span><span id="total-slides">08</span><span class="counter-title" id="current-title">Visão geral</span></div><div class="footer-hint"><span class="keycap">←</span><span class="keycap">→</span><span>para navegar</span></div><div class="navigation-controls"><button type="button" class="nav-arrow prev-arrow" id="previous-slide" aria-label="Slide anterior" disabled><svg class="icon"><use href="#i-arrow"/></svg></button><button type="button" class="next-button" id="next-slide"><span>Próximo</span><svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="deck-progress"><span id="deck-progress"></span></div></footer>
+    <footer class="presentation-footer"><div class="slide-counter"><span id="current-slide">01</span><span class="counter-divider">/</span><span id="total-slides">08</span><span class="counter-title" id="current-title">Visão geral</span></div><div class="autoplay-controls" data-state="playing"><button class="autoplay-button" id="autoplay-toggle" type="button" aria-label="Pausar passagem automática"><svg class="icon"><use href="#i-pause"/></svg><span>Pausar</span></button><select id="autoplay-interval" aria-label="Tempo de exibição de cada slide"><option value="10000">10 segundos</option><option value="20000" selected>20 segundos</option><option value="30000">30 segundos</option><option value="40000">40 segundos</option></select><div class="autoplay-track" aria-hidden="true"><span id="autoplay-progress"></span></div></div><div class="navigation-controls"><button type="button" class="nav-arrow prev-arrow" id="previous-slide" aria-label="Slide anterior" disabled title="Slide anterior (←)"><svg class="icon"><use href="#i-arrow"/></svg></button><button type="button" class="next-button" id="next-slide" title="Próximo slide (→)"><span>Próximo</span><svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="deck-progress"><span id="deck-progress"></span></div></footer>
     <div class="sr-only" id="slide-announcement" aria-live="polite" aria-atomic="true"></div>
   </div>
 

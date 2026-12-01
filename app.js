@@ -14,12 +14,58 @@
   const simulateButton = document.getElementById('simulate-button');
   const simulationPanel = document.querySelector('.simulation-panel');
   const sequenceSteps = [...document.querySelectorAll('.sequence-step')];
-  const channelButtons = [...document.querySelectorAll('[data-channel]')];
   const simulationState = document.getElementById('simulation-state');
+  const autoplayButton = document.getElementById('autoplay-toggle');
+  const autoplayInterval = document.getElementById('autoplay-interval');
+  const autoplayControls = document.querySelector('.autoplay-controls');
+  const autoplayProgress = document.getElementById('autoplay-progress');
   let current = 0;
-  let selectedChannel = 'A';
+  const simulationChannel = 'A';
   let simulationTimers = [];
   let running = false;
+  let autoplayEnabled = true;
+  let autoplayTimeout = null;
+  let autoplayAnimation = null;
+  let autoplayRemaining = Number(autoplayInterval.value);
+  let autoplayDeadline = 0;
+  let printing = false;
+
+  function suspendAutoplay() {
+    if (autoplayTimeout !== null) {
+      clearTimeout(autoplayTimeout);
+      autoplayTimeout = null;
+      autoplayRemaining = Math.max(0, autoplayDeadline - performance.now());
+    }
+    autoplayAnimation?.pause();
+  }
+
+  function scheduleAutoplay(reset = false) {
+    suspendAutoplay();
+    const duration = Number(autoplayInterval.value);
+    if (reset) {
+      autoplayRemaining = duration;
+      autoplayAnimation?.cancel();
+      autoplayAnimation = null;
+      autoplayProgress.style.transform = 'scaleX(0)';
+    }
+    const blocked = document.hidden || drawingDialog.open || running || printing;
+    autoplayControls.dataset.state = !autoplayEnabled ? 'paused' : blocked ? 'waiting' : 'playing';
+    autoplayButton.querySelector('span').textContent = autoplayEnabled ? 'Pausar' : 'Continuar';
+    autoplayButton.querySelector('use').setAttribute('href', autoplayEnabled ? '#i-pause' : '#i-play');
+    autoplayButton.setAttribute('aria-label', autoplayEnabled ? 'Pausar passagem automática' : 'Retomar passagem automática');
+    autoplayButton.title = autoplayEnabled ? 'Pausar a apresentação automática' : 'Continuar a apresentação automática';
+    if (!autoplayEnabled || blocked) return;
+    if (autoplayRemaining <= 0) autoplayRemaining = duration;
+    const fraction = Math.max(0, Math.min(1, 1 - autoplayRemaining / duration));
+    autoplayAnimation?.cancel();
+    autoplayAnimation = autoplayProgress.animate([{ transform: `scaleX(${fraction})` }, { transform: 'scaleX(1)' }], { duration: autoplayRemaining, fill: 'forwards', easing: 'linear' });
+    autoplayDeadline = performance.now() + autoplayRemaining;
+    autoplayTimeout = setTimeout(() => {
+      autoplayTimeout = null;
+      autoplayRemaining = 0;
+      goTo((current + 1) % slides.length);
+    }, autoplayRemaining);
+  }
 
   function stopSimulation() {
     simulationTimers.forEach(clearTimeout);
@@ -29,7 +75,6 @@
     sequenceSteps.forEach(step => step.classList.remove('running', 'completed'));
     simulateButton.disabled = false;
     simulateButton.innerHTML = '<svg class="icon"><use href="#i-play"/></svg>Simular dispensação';
-    channelButtons.forEach(button => { button.disabled = false; });
     simulationState.textContent = 'Aguardando comando';
   }
 
@@ -65,6 +110,7 @@
     if (updateUrl) {
       try { history.replaceState(null, '', `#${slides[current].id}`); } catch { /* The carousel also works in restricted file previews. */ }
     }
+    scheduleAutoplay(true);
   }
 
   function readHash() {
@@ -78,6 +124,14 @@
   next.addEventListener('click', () => goTo(current === slides.length - 1 ? 0 : current + 1));
   document.querySelector('.brand').addEventListener('click', event => { event.preventDefault(); goTo(0); });
   window.addEventListener('hashchange', readHash);
+  autoplayButton.addEventListener('click', () => {
+    autoplayEnabled = !autoplayEnabled;
+    scheduleAutoplay();
+  });
+  autoplayInterval.addEventListener('change', () => scheduleAutoplay(true));
+  document.addEventListener('visibilitychange', () => scheduleAutoplay());
+  window.addEventListener('beforeprint', () => { printing = true; scheduleAutoplay(); });
+  window.addEventListener('afterprint', () => { printing = false; scheduleAutoplay(); });
 
   async function toggleFullscreen() {
     if (document.fullscreenElement) {
@@ -93,18 +147,21 @@
     presentation.classList.toggle('is-presenting', active);
     fullscreenButton.querySelector('span').textContent = active ? 'Sair da tela cheia' : 'Apresentar';
     fullscreenButton.setAttribute('aria-label', active ? 'Sair da tela cheia' : 'Apresentar em tela cheia');
+    if (active) scheduleAutoplay(true);
   });
 
   function showDiagram(electronic = false) {
     drawingDialog.querySelector('img').src = electronic ? 'assets/control-diagram.svg' : 'assets/dispenser-blueprint.svg';
-    drawingDialog.querySelector('img').alt = electronic ? 'Arquitetura ampliada: pedido pelo celular e QR Code, rede Wi-Fi, ESP32 e dois microservos SG90' : 'Desenho técnico ampliado: reservatórios de PVC, funis, servos e estrutura de madeira, sem escala';
+    drawingDialog.querySelector('img').alt = electronic ? 'Arquitetura ampliada: pedido pelo celular e QR Code, rede Wi-Fi, ESP32 e dois microservos SG90' : 'Desenho técnico ampliado: ESP32 na face externa traseira da madeira, conectado aos dois servos; reservatórios de PVC, funis e base, sem escala';
     document.getElementById('dialog-title').textContent = electronic ? 'DOSE / ARQUITETURA ELETRÔNICA' : 'DOSE / DESENHO TÉCNICO';
-    drawingDialog.querySelector('p').textContent = electronic ? 'Celular / QR Code → Wi-Fi → ESP32 → SG90 escolhido · diagrama funcional ilustrativo' : 'PVC + 2 funis + madeira + 5 parafusos · cotas simbólicas · medidas físicas a confirmar';
+    drawingDialog.querySelector('p').textContent = electronic ? 'Celular / QR Code → Wi-Fi → ESP32 → SG90 escolhido · diagrama funcional ilustrativo' : 'ESP32 fixado na face externa traseira da madeira · ligações aos dois servos · montagem prevista, sem escala';
     drawingDialog.showModal();
+    scheduleAutoplay();
   }
   document.getElementById('expand-drawing').addEventListener('click', () => showDiagram());
   document.getElementById('expand-electronics').addEventListener('click', () => showDiagram(true));
   document.getElementById('close-drawing').addEventListener('click', () => drawingDialog.close());
+  drawingDialog.addEventListener('close', () => scheduleAutoplay());
   drawingDialog.addEventListener('click', event => {
     const bounds = drawingDialog.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) drawingDialog.close();
@@ -134,23 +191,14 @@
   }, { passive: true });
   viewport.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 
-  channelButtons.forEach(button => button.addEventListener('click', () => {
-    if (running) return;
-    selectedChannel = button.dataset.channel;
-    channelButtons.forEach(item => {
-      item.classList.toggle('selected', item === button);
-      item.setAttribute('aria-pressed', String(item === button));
-    });
-    document.getElementById('servo-label').textContent = selectedChannel;
-  }));
   simulateButton.addEventListener('click', () => {
     if (running) return;
     stopSimulation();
     running = true;
+    scheduleAutoplay();
     simulateButton.disabled = true;
     simulateButton.innerHTML = '<svg class="icon"><use href="#i-servo"/></svg>Ciclo em andamento';
-    channelButtons.forEach(button => { button.disabled = true; });
-    const states = [`QR Code lido · doce ${selectedChannel} escolhido`, 'Pedido enviado via Wi-Fi', `ESP32 acionando SG90 ${selectedChannel}`, 'Saída aberta · dispensando'];
+    const states = [`QR Code lido · doce ${simulationChannel} escolhido`, 'Pedido enviado via Wi-Fi', `ESP32 acionando SG90 ${simulationChannel}`, 'Saída aberta · dispensando'];
     function stage(index) {
       sequenceSteps.forEach((step, i) => {
         step.classList.toggle('running', i === index);
@@ -165,11 +213,11 @@
       running = false;
       simulationPanel.classList.remove('dispensing');
       sequenceSteps.forEach(step => { step.classList.remove('running'); step.classList.add('completed'); });
-      simulationState.textContent = `Ciclo concluído · saída ${selectedChannel} fechada`;
+      simulationState.textContent = `Ciclo concluído · saída ${simulationChannel} fechada`;
       simulateButton.disabled = false;
       simulateButton.innerHTML = '<svg class="icon"><use href="#i-repeat"/></svg>Simular novamente';
-      channelButtons.forEach(button => { button.disabled = false; });
       simulationTimers = [];
+      scheduleAutoplay(true);
     }, 4500));
   });
 

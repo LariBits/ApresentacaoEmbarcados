@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 630" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">Dispenser de balas com dois reservatórios</title>
-  <desc id="desc">Ilustração técnica em perspectiva do protótipo. Dois reservatórios escuros feitos a partir de um cano de PVC, dois funis claros e dois microservos SG90 azuis. Duas tábuas de madeira formam o suporte vertical e a base, fixados com cinco parafusos. Formas e posições são ilustrativas, sem escala.</desc>
+  <title id="title">Dispenser de balas — vista traseira com ESP32 externo</title>
+  <desc id="desc">Vista traseira ilustrativa da montagem prevista. Dois reservatórios de PVC, dois funis claros e dois microservos SG90 azuis ficam apoiados em uma estrutura de madeira. O ESP32 está fixado sobre a face externa traseira da tábua vertical, e dois chicotes independentes ligam o controle e a referência comum dos servos aos seus conectores. A alimentação dos servos é tratada separadamente no diagrama elétrico. Formas e posições sem escala.</desc>
   <defs>
     <linearGradient id="bodyL" x1="161" y1="200" x2="325" y2="206" gradientUnits="userSpaceOnUse"><stop stop-color="#262b30"/><stop offset=".12" stop-color="#373b40"/><stop offset=".37" stop-color="#25292d"/><stop offset=".78" stop-color="#15191d"/><stop offset="1" stop-color="#24282c"/></linearGradient>
     <linearGradient id="bodyR" x1="307" y1="169" x2="468" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#23282c"/><stop offset=".19" stop-color="#353a3f"/><stop offset=".42" stop-color="#2b3035"/><stop offset=".83" stop-color="#15191d"/><stop offset="1" stop-color="#22272b"/></linearGradient>
@@ -15,6 +15,8 @@
     <linearGradient id="baseEdge" x1="213" y1="551" x2="400" y2="555" gradientUnits="userSpaceOnUse"><stop stop-color="#2e3337"/><stop offset=".5" stop-color="#202529"/><stop offset="1" stop-color="#12171a"/></linearGradient>
     <linearGradient id="servo" x1="213" y1="364" x2="250" y2="389" gradientUnits="userSpaceOnUse"><stop stop-color="#314976"/><stop offset=".55" stop-color="#223854"/><stop offset="1" stop-color="#16263e"/></linearGradient>
     <linearGradient id="servoR" x1="353" y1="342" x2="390" y2="367" gradientUnits="userSpaceOnUse"><stop stop-color="#354e7a"/><stop offset=".55" stop-color="#283e5c"/><stop offset="1" stop-color="#192b46"/></linearGradient>
+    <linearGradient id="pcb" x1="0" y1="0" x2="52" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#25473f"/><stop offset=".5" stop-color="#17352f"/><stop offset="1" stop-color="#112923"/></linearGradient>
+    <linearGradient id="rfShield" x1="10" y1="23" x2="41" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#c9d1d0"/><stop offset=".4" stop-color="#9da9a8"/><stop offset="1" stop-color="#727f80"/></linearGradient>
     <filter id="shadow" x="-.5" y="-1" width="2" height="3"><feGaussianBlur stdDeviation="9"/></filter>
     <clipPath id="clipL"><path d="M166 89C167 67 322 67 326 90L323 298C323 325 165 328 165 304Z"/></clipPath>
     <clipPath id="clipR"><path d="M308 70C309 48 465 48 467 71L465 277C465 304 310 305 308 282Z"/></clipPath>
@@ -91,11 +93,41 @@
   <path d="M240 388L252 405" stroke="#e6e7df" stroke-width="4" stroke-linecap="round"/>
   <circle cx="240" cy="389" r="1.4" fill="#737d7d"/>
 
-  <!-- Servo wiring follows the support. -->
-  <path d="M221 396C243 393 275 421 283 455C291 487 327 499 365 514C386 522 412 534 426 559" stroke="#121719" stroke-width="4.8" stroke-opacity=".18" stroke-linecap="round"/>
-  <path d="M221 396C243 393 275 421 283 455C291 487 327 499 365 514C386 522 412 534 426 559" stroke="#a66a46" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M222 397C244 394 276 422 284 456C292 488 328 500 366 515C387 523 413 535 427 560" stroke="#d39a64" stroke-width=".6" stroke-linecap="round"/>
-  <path d="M367 368C365 391 359 400 355 420" stroke="#9e613d" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M424 555L431 553L436 565L430 570L425 569Z" fill="#202729"/>
-  <path d="M428 557L432 556L434 562" stroke="#414a4d" stroke-width=".8"/>
+  <!-- Two separate control harnesses terminate on the externally mounted ESP32. -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M221 396C251 394 275 419 278 435S284 451 296 451" stroke="#0f1918" stroke-width="5.5" opacity=".24"/>
+    <path d="M367 368C369 387 365 409 353 426S349 445 344 445" stroke="#0f1918" stroke-width="5.5" opacity=".24"/>
+    <path d="M222 398C253 396 277 421 280 437S286 453 296 453" stroke="#5e4435" stroke-width="1.6"/>
+    <path d="M221 396C251 394 275 419 278 435S284 451 296 451" stroke="#c58450" stroke-width="2"/>
+    <path d="M221 395C251 393 274 418 277 434S283 450 295 450" stroke="#edb582" stroke-width=".55"/>
+    <path d="M369 369C371 388 367 411 355 428S351 447 344 447" stroke="#624737" stroke-width="1.6"/>
+    <path d="M367 368C369 387 365 409 353 426S349 445 344 445" stroke="#c58450" stroke-width="2"/>
+    <path d="M366 368C368 387 364 408 352 425S348 444 344 444" stroke="#edb582" stroke-width=".55"/>
+  </g>
+
+  <!-- The PCB sits above the visible external rear face of the wooden support. -->
+  <path d="M296 412L349 408L350 482L297 487Z" fill="#070d0c" opacity=".42"/>
+  <g transform="matrix(1 -.08 0 1 294 409)">
+    <path d="M3 1H49L52 4V69L49 72H3L0 69V4Z" fill="url(#pcb)" stroke="#57796c" stroke-width=".8"/>
+    <path d="M2 71H49L52 69V72L49 75H2Z" fill="#0b201b"/>
+    <path d="M2 3H49" stroke="#8aa594" stroke-width=".55" opacity=".6"/>
+    <g fill="#a59b65" stroke="#1c3028" stroke-width=".35">
+      <path d="M0 11H5V14H0ZM0 17H5V20H0ZM0 23H5V26H0ZM0 29H5V32H0ZM0 35H5V38H0ZM0 41H5V44H0ZM0 47H5V50H0ZM0 53H5V56H0ZM0 59H5V62H0Z"/>
+      <path d="M47 11H52V14H47ZM47 17H52V20H47ZM47 23H52V26H47ZM47 29H52V32H47ZM47 35H52V38H47ZM47 41H52V44H47ZM47 47H52V50H47ZM47 53H52V56H47ZM47 59H52V62H47Z"/>
+    </g>
+    <rect x="9" y="6" width="34" height="15" rx="1" fill="#101d18" stroke="#517364" stroke-width=".6"/>
+    <path d="M12 18V10H17V18H22V10H27V18H32V10H37V18H40" stroke="#b6a568" stroke-width=".8" fill="none"/>
+    <rect x="10" y="24" width="32" height="25" rx="1.4" fill="url(#rfShield)" stroke="#dde2df" stroke-width=".55"/>
+    <path d="M12 26H40M12 47H40" stroke="#eff1eb" stroke-width=".45" opacity=".65"/>
+    <text x="26" y="38" text-anchor="middle" fill="#2c3d3b" font-size="6.7" font-family="Arial,Helvetica,sans-serif" font-weight="700">ESP32</text>
+    <path d="M18 42H34" stroke="#5e7270" stroke-width=".65"/>
+    <g fill="#0c1815" stroke="#537b69" stroke-width=".4"><rect x="10" y="54" width="8" height="6" rx=".7"/><rect x="33" y="54" width="8" height="6" rx=".7"/></g>
+    <path d="M20 51V58H28V63M31 51V56H24" stroke="#688b6e" stroke-width=".6" fill="none"/>
+    <circle cx="42" cy="63" r="1.2" fill="#e5a173"/>
+    <rect x="20" y="63" width="13" height="10" rx="1" fill="#a7b4b0" stroke="#dce4df" stroke-width=".5"/>
+    <rect x="22" y="68" width="9" height="4" rx=".5" fill="#253730"/>
+    <g fill="#1a2a23" stroke="#91a596" stroke-width=".6"><circle cx="5" cy="5" r="1.7"/><circle cx="47" cy="5" r="1.7"/><circle cx="5" cy="67" r="1.7"/><circle cx="47" cy="67" r="1.7"/></g>
+    <path d="M3 37H7V42H3ZM46 36H51V41H46Z" fill="#0b1713" stroke="#789587" stroke-width=".6"/>
+    <circle cx="5" cy="39" r=".9" fill="#e2a369"/><circle cx="48" cy="38" r=".9" fill="#e2a369"/>
+  </g>
 </svg>

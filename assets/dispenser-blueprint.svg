@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" role="img" aria-labelledby="title desc">
-  <title id="title">Desenho técnico do dispenser de balas</title>
-  <desc id="desc">Vista frontal esquemática do dispenser. Um cano de PVC fornece o material dos dois reservatórios; dois funis conduzem os doces; dois microservos SG90 controlam as saídas. Duas tábuas de madeira formam o suporte vertical e a base, com cinco parafusos de fixação. As cotas H, D e L são simbólicas, sem escala ou dimensões medidas.</desc>
+  <title id="title">Dispenser: vista frontal e montagem traseira do ESP32</title>
+  <desc id="desc">Desenho técnico ilustrativo com vista frontal à esquerda e traseira à direita. O ESP32, chamado 06, ficará fixado sobre a face externa traseira do suporte de madeira e ligado aos dois microservos SG90. Seu contorno frontal aparece apenas em linhas ocultas. PVC, dois funis, duas tábuas e cinco parafusos compõem a estrutura. Cotas H, diâmetro D e L simbólicas. As rotas de controle e GND são ilustrativas e não especificam pinos; a fonte dos servos é separada no diagrama elétrico.</desc>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#9bb0bf" stroke-width=".45" opacity=".09"/></pattern>
     <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#c6d3db" stroke-width=".7" opacity=".3"/></pattern>
@@ -15,18 +15,24 @@
       .dim{stroke:#718795;stroke-width:.7;fill:none}
       .leader{stroke:#b3826b;stroke-width:1;fill:none}
       .label{font-family:'IBM Plex Mono',Consolas,monospace;font-size:10px;letter-spacing:1.5px;fill:#859aaa}
-      .number{font-family:'IBM Plex Mono',Consolas,monospace;font-size:10px;letter-spacing:.2px;fill:#e58f6c;text-anchor:middle}
-      .measure{font-family:'IBM Plex Mono',Consolas,monospace;font-size:12px;letter-spacing:1px;fill:#8fa4b3}
+      .number{font-family:'IBM Plex Mono',Consolas,monospace;font-size:13px;letter-spacing:.2px;fill:#e58f6c;text-anchor:middle}
+      .measure{font-family:'IBM Plex Mono',Consolas,monospace;font-size:15px;letter-spacing:1px;fill:#8fa4b3}
       .dot{fill:#e58f6c}
     </style>
+  
+    <g id="rear-reservoir">
+      <path d="M0 0V184Q65 201 130 184V0" fill="url(#cylinder)" class="edge"/><ellipse cx="65" cy="0" rx="65" ry="17" fill="#14212a" class="edge"/><ellipse cx="65" cy="0" rx="59" ry="12" class="detail"/>
+      <path d="M5 4V180M125 4V180" class="detail" opacity=".6"/><path d="M0 184Q65 168 130 184" class="hidden"/>
+      <path d="M-3 182Q65 205 133 182V194Q65 217-3 194Z" fill="url(#funnel)" class="edge"/>
+      <path d="M3 197L53 269V304Q65 309 77 304V269L127 197" fill="url(#funnel)" class="edge"/><path d="M53 269Q65 274 77 269M53 300Q65 305 77 300" class="detail"/>
+    </g>
+    <g id="rear-servo"><rect width="27" height="27" rx="1" fill="#342c29" stroke="#e58f6c" stroke-width="1.1"/><path d="M-4 6H0V21H-4ZM27 6H31V21H27Z" stroke="#e58f6c" stroke-width="1" fill="none"/><path d="M6 5H21V21H6Z" class="detail"/><circle cx="13.5" cy="11" r="4" class="detail"/><path d="M13.5 11H43" stroke="#e58f6c" stroke-width="2"/><circle cx="43" cy="11" r="2.5" fill="#e58f6c"/></g>
   </defs>
   <rect width="760" height="620" fill="url(#grid)"/>
-  <!-- Drafting frame and datum -->
-  <g class="detail" opacity=".5"><path d="M27 49V27H49M711 27H733V49M733 571V593H711M49 593H27V571"/><path d="M20 310H34M726 310H740M380 20V34M380 586V600"/></g>
-  <text x="45" y="55" class="label">ELEVAÇÃO FRONTAL</text>
-  <text x="715" y="55" class="label" text-anchor="end">A—A</text>
-  <path d="M380 72V543M148 510H608" class="axis"/>
-  <path d="M289 89V473M471 89V473" class="axis"/>
+  <g class="detail" opacity=".5"><path d="M27 49V27H49M711 27H733V49M733 571V593H711M49 593H27V571M448 95V555"/></g>
+  <g font-family="Consolas,monospace" font-size="12" letter-spacing="1.2" fill="#c5d1d8"><text x="48" y="55">VISTA FRONTAL</text><text x="477" y="55">VISTA TRASEIRA</text></g>
+  <g font-family="Consolas,monospace" font-size="9" letter-spacing=".8" fill="#8fa4b3"><text x="48" y="76">CONJUNTO MECÂNICO</text><text x="477" y="76">FACE EXTERNA DO SUPORTE</text></g>
+  <g transform="translate(-67 22) scale(.75)">
   <!-- 04: vertical wooden support board, shown behind the reservoirs -->
   <path d="M340 257H420V489H340Z" fill="#172630" stroke="#677f8f" stroke-width="1"/>
   <path d="M340 257L346 251H426V483L420 489V257ZM420 257L426 251" fill="#1c2c36" class="detail"/>
@@ -73,7 +79,7 @@
   <g class="detail"><path d="M251 396H267V413H251Z M433 396H449V413H433Z"/><circle cx="259" cy="402" r="4"/><circle cx="441" cy="402" r="4"/></g>
   <path d="M259 402H290M441 402H472" stroke="#e58f6c" stroke-width="2" fill="none"/>
   <circle cx="289" cy="402" r="2.5" fill="#e58f6c"/><circle cx="471" cy="402" r="2.5" fill="#e58f6c"/>
-  <path d="M249 419C246 438 309 451 339 462M431 419C433 435 418 443 420 462" class="leader" opacity=".6"/>
+  <rect x="350" y="395" width="60" height="75" rx="2" class="hidden"/><path d="M249 419C249 441 311 435 350 430M431 419C434 439 416 451 410 451" class="hidden"/>
   <!-- Symbolic dimensions: geometry is illustrative, without measured dimensions -->
   <g class="dim"><path d="M194 114H149M250 549H149M210 107V84M368 107V84M268 554V575M492 554V575"/><path d="M159 120V543" marker-start="url(#arrow)" marker-end="url(#arrow)"/><path d="M216 92H362" marker-start="url(#arrow)" marker-end="url(#arrow)"/><path d="M274 568H486" marker-start="url(#arrow)" marker-end="url(#arrow)"/></g>
   <text x="147" y="332" class="measure" transform="rotate(-90 147 332)">H</text>
@@ -86,6 +92,31 @@
   <g class="dot"><circle cx="529" cy="211" r="2.5"/><circle cx="519" cy="359" r="2.5"/><circle cx="446" cy="406" r="2.5"/><circle cx="405" cy="468" r="2.5"/><circle cx="476" cy="520" r="2.5"/></g>
   <g fill="#101820" stroke="#ae7963" stroke-width=".8"><circle cx="658" cy="190" r="14"/><circle cx="658" cy="340" r="14"/><circle cx="658" cy="396" r="14"/><circle cx="658" cy="451" r="14"/><circle cx="658" cy="508" r="14"/></g>
   <g class="number"><text x="658" y="194">01</text><text x="658" y="344">02</text><text x="658" y="400">03</text><text x="658" y="455">04</text><text x="658" y="512">05</text></g>
-  <text x="45" y="580" class="label">COTAS SIMBÓLICAS · SEM ESCALA</text>
-  <text x="715" y="580" class="label" text-anchor="end">DISPENSER / REV. 01</text>
+
+  </g>
+  <!-- Rear view: external face of the board appears in front of the reservoirs. -->
+  <path d="M597 105V528M461 494H718" class="axis"/>
+  <use href="#rear-reservoir" transform="translate(479 140) scale(.8)"/><use href="#rear-reservoir" transform="translate(609 140) scale(.8)"/>
+  <path d="M499 486L525 474H664L687 486L707 508L687 530H498L479 508Z" fill="url(#hatch)" class="edge"/><path d="M479 508V516L498 538H687L707 516V508M498 530V538M687 530V538" class="edge"/>
+  <path d="M568 270H624V504H568Z" fill="#1b2b35" stroke="#9bafbb" stroke-width="1.2"/><path d="M568 270L574 264H630V498L624 504V270ZM624 270L630 264" fill="#22333e" class="detail"/>
+  <path d="M573 284V393M579 310V397M618 287V397" class="detail" opacity=".2"/>
+  <g fill="#13202a" stroke="#8b9fad" stroke-width=".8"><circle cx="577" cy="281" r="2.6"/><circle cx="615" cy="281" r="2.6"/><circle cx="577" cy="494" r="2.6"/><circle cx="615" cy="494" r="2.6"/><circle cx="594" cy="516" r="2.6"/></g><path d="M575 281H579M613 281H617M575 494H579M613 494H617M592 516H596" class="detail"/>
+  <use href="#rear-servo" transform="translate(504 349) scale(.8)"/><use href="#rear-servo" transform="translate(638 349) scale(.8)"/>
+  <!-- ESP32 stands above the external board face; no additional screw count is implied. -->
+  <rect x="573" y="405" width="49" height="81" rx="3" fill="#0b1218" opacity=".65"/><rect x="571" y="402" width="49" height="81" rx="3" fill="#1d3436" stroke="#bdd0ca" stroke-width="1.1"/>
+  <rect x="577" y="408" width="37" height="18" rx="1" fill="#13232b" stroke="#72888e" stroke-width=".65"/><path d="M581 422V412H586V422H591V412H596V422H601V412H606V422H610" stroke="#a8bec1" stroke-width=".8" fill="none"/>
+  <rect x="580" y="432" width="30" height="27" rx="1.5" fill="#a5b2b4" stroke="#d2dadd" stroke-width=".65"/><path d="M584 436H606M584 439H603" stroke="#607782" stroke-width=".6"/>
+  <text x="595" y="453" text-anchor="middle" font-family="Consolas,monospace" font-size="7.6" fill="#263c43">ESP32</text>
+  <rect x="589" y="472" width="13" height="12" rx="1" fill="#7f9098" stroke="#c8d4d8" stroke-width=".65"/><rect x="591" y="480" width="9" height="3" fill="#283b45"/>
+  <g fill="#b99d72"><path d="M568 431H573V434H568ZM568 438H573V441H568ZM568 445H573V448H568ZM568 452H573V455H568ZM568 459H573V462H568ZM618 431H623V434H618ZM618 438H623V441H618ZM618 445H623V448H618ZM618 452H623V455H618ZM618 459H623V462H618Z"/></g>
+  <g class="detail" opacity=".7"><path d="M576 440H580M576 454H580M610 440H615M610 454H615M580 465H586V469M610 465H605V469"/><circle cx="580" cy="467" r="1.2"/><circle cx="611" cy="469" r="1.2"/></g>
+  <!-- Two continuous control routes plus GND; power supply is documented separately. -->
+  <g fill="none" stroke-linecap="round"><path d="M514 371C514 406 540 427 570 439M648 371C648 412 642 440 621 452" stroke="#e5a082" stroke-width="1.65"/><path d="M516 371C516 405 542 425 570 443M650 371C650 412 645 442 621 456" stroke="#7f949a" stroke-width=".85"/></g>
+  <circle cx="570" cy="439" r="1.9" class="dot"/><circle cx="621" cy="452" r="1.9" class="dot"/>
+  <g font-family="Consolas,monospace" font-size="9" fill="#8fa4b3"><text x="477" y="399">SG90 A</text><text x="664" y="399">SG90 B</text></g>
+  <path d="M620 419H650L666 432H681" class="leader"/><circle cx="620" cy="419" r="2.2" class="dot"/><circle cx="697" cy="432" r="14" fill="#111b23" stroke="#e58f6c" stroke-width="1"/>
+  <text x="697" y="436" font-family="Consolas,monospace" font-size="11" text-anchor="middle" fill="#e58f6c">06</text><text x="657" y="454" font-family="Consolas,monospace" font-size="9" fill="#8fa4b3">ESP32</text>
+  <g font-family="Consolas,monospace" font-size="9" letter-spacing=".7" fill="#8fa4b3"><text x="48" y="552">COTAS H / ØD / L · SEM ESCALA</text><text x="477" y="557">CONTROLE A/B + GND COMUM</text></g>
+  <path d="M48 576H713" class="detail" opacity=".5"/>
+  <g font-family="Consolas,monospace" font-size="9" letter-spacing=".8" fill="#8fa4b3"><text x="48" y="595">MONTAGEM PREVISTA · LIGAÇÕES ILUSTRATIVAS</text><text x="713" y="595" text-anchor="end">DISPENSER / REV. 02</text></g>
 </svg>

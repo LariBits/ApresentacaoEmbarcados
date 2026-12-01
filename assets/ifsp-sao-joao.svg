@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 383 443" role="img" aria-labelledby="ifsp-title ifsp-description">
+  <title id="ifsp-title">Instituto Federal de São Paulo — Campus São João da Boa Vista</title>
+  <desc id="ifsp-description">Logo do IFSP com círculo vermelho, quadrados verdes e o nome do Instituto Federal de São Paulo, Campus São João da Boa Vista.</desc>
+  <g fill="#35952d">
+    <rect x="175" y="41" width="33" height="33" rx="3"/>
+    <rect x="213" y="41" width="33" height="33" rx="3"/>
+    <rect x="137" y="79" width="33" height="33" rx="3"/>
+    <rect x="175" y="79" width="33" height="33" rx="3"/>
+    <rect x="137" y="117" width="33" height="33" rx="3"/>
+    <rect x="175" y="117" width="33" height="33" rx="3"/>
+    <rect x="213" y="117" width="33" height="33" rx="3"/>
+    <rect x="137" y="155" width="33" height="33" rx="3"/>
+    <rect x="175" y="155" width="33" height="33" rx="3"/>
+  </g>
+  <circle cx="153.5" cy="57.5" r="18" fill="#c81517"/>
+  <g fill="#101010" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+    <text x="191.5" y="240" font-size="43" font-weight="700" letter-spacing="-.65">INSTITUTO</text>
+    <text x="191.5" y="277" font-size="43" font-weight="700" letter-spacing="-.65">FEDERAL</text>
+    <text x="191.5" y="316" font-size="35">São Paulo</text>
+    <text x="191.5" y="373" font-size="34">Campus</text>
+    <text x="191.5" y="410" font-size="31.5">São João da Boa Vista</text>
+  </g>
+  <path d="M62 334H321" fill="none" stroke="#86b76e" stroke-width="3"/>
+</svg>
