@@ -2,7 +2,9 @@
 
 Abra `index.html` no navegador. A apresentação funciona diretamente da pasta, sem instalação e sem conexão com a internet.
 
-O layout adapta a escala à largura e à altura da janela, com margens maiores e mais espaço entre os elementos. Os materiais aparecem em dois blocos, eletrônica e estrutura, com quantidades, valores e o total separados para facilitar a leitura. Clique em **Apresentar** para aproveitar a tela cheia.
+O layout adapta a escala à largura e à altura da janela, com texto grande o bastante para ser lido de longe numa feira. Os materiais e preços aparecem num cupom, como o de um autoatendimento, com subtotais de eletrônica e estrutura e o total. Clique em **Apresentar** para aproveitar a tela cheia.
+
+A fonte Archivo (licença SIL OFL) está em `assets/fonts/`, então nada depende de internet.
 
 - Os slides avançam automaticamente a cada **20 segundos** e voltam ao início ao terminar. No rodapé, use **Pausar / Continuar** ou escolha um intervalo de **10, 20, 30 ou 40 segundos**.
 - A passagem automática aguarda o fechamento dos diagramas ampliados e o fim da simulação. Também aguarda enquanto a aba está em segundo plano ou a impressão está aberta.
@@ -16,7 +18,7 @@ O layout adapta a escala à largura e à altura da janela, com margens maiores e
 
 ## Conteúdo
 
-Oito slides sobre visão geral, problema e solução, uso dos dois servos, desenho técnico, comunicação Wi-Fi, sequência de operação, materiais e especificações. Desenhos vetoriais reconstruídos a partir das fotos e dos materiais informados; não substituem um desenho de fabricação.
+Oito slides: capa, proposta, o projeto, desenho técnico, eletrônica, funcionamento, materiais e preços, e ficha técnica. Desenhos vetoriais reconstruídos a partir das fotos e dos materiais informados; não substituem um desenho de fabricação.
 
 A capa identifica o Projeto Embarcados, a matéria Sistemas Embarcados, o professor **Breno Lisi Romano** e o **IFSP — Campus São João da Boa Vista**. Grupo: Larissa da Silva Pereira, Adrian Elias Franco, Arthur Cavalari Martins, Cauan Abreu de Almeida e Derek Cazarin da Silva. O logo local em SVG reproduz a referência fornecida e funciona sem internet.
 

@@ -4,7 +4,7 @@
   const chapters = [...document.querySelectorAll('.chapter')];
   const titles = chapters.map(chapter => chapter.textContent.replace(/^\s*\d+\s*/, '').trim());
   const operationIndex = slides.findIndex(slide => slide.id === 'funcionamento');
-  document.getElementById('total-slides').textContent = String(slides.length).padStart(2, '0');
+  document.getElementById('total-slides').textContent = String(slides.length);
   const viewport = document.getElementById('slide-viewport');
   const previous = document.getElementById('previous-slide');
   const next = document.getElementById('next-slide');
@@ -100,7 +100,7 @@
     next.querySelector('span').textContent = isLast ? 'Reiniciar' : 'Próximo';
     next.querySelector('use').setAttribute('href', isLast ? '#i-repeat' : '#i-arrow');
     next.setAttribute('aria-label', isLast ? 'Reiniciar apresentação' : 'Próximo slide');
-    document.getElementById('current-slide').textContent = String(current + 1).padStart(2, '0');
+    document.getElementById('current-slide').textContent = String(current + 1);
     document.getElementById('current-title').textContent = titles[current];
     document.getElementById('deck-progress').style.width = `${((current + 1) / slides.length) * 100}%`;
     document.getElementById('slide-announcement').textContent = `Slide ${current + 1} de ${slides.length}: ${titles[current]}`;
@@ -153,8 +153,8 @@
   function showDiagram(electronic = false) {
     drawingDialog.querySelector('img').src = electronic ? 'assets/control-diagram.svg' : 'assets/dispenser-blueprint.svg';
     drawingDialog.querySelector('img').alt = electronic ? 'Arquitetura ampliada: pedido pelo celular e QR Code, rede Wi-Fi, ESP32 e dois microservos SG90' : 'Desenho técnico ampliado: ESP32 na face externa traseira da madeira, conectado aos dois servos; reservatórios de PVC, funis e base, sem escala';
-    document.getElementById('dialog-title').textContent = electronic ? 'DOSE / ARQUITETURA ELETRÔNICA' : 'DOSE / DESENHO TÉCNICO';
-    drawingDialog.querySelector('p').textContent = electronic ? 'Celular / QR Code → Wi-Fi → ESP32 → SG90 escolhido · diagrama funcional ilustrativo' : 'ESP32 fixado na face externa traseira da madeira · ligações aos dois servos · montagem prevista, sem escala';
+    document.getElementById('dialog-title').textContent = electronic ? 'Diagrama eletrônico' : 'Desenho técnico';
+    drawingDialog.querySelector('p').textContent = electronic ? 'O pedido sai do celular, passa pelo Wi-Fi e chega ao ESP32, que aciona o SG90 escolhido. Diagrama ilustrativo.' : 'ESP32 preso atrás da madeira e ligado aos dois servos. Montagem prevista, sem escala.';
     drawingDialog.showModal();
     scheduleAutoplay();
   }
@@ -197,8 +197,8 @@
     running = true;
     scheduleAutoplay();
     simulateButton.disabled = true;
-    simulateButton.innerHTML = '<svg class="icon"><use href="#i-servo"/></svg>Ciclo em andamento';
-    const states = [`QR Code lido · doce ${simulationChannel} escolhido`, 'Pedido enviado via Wi-Fi', `ESP32 acionando SG90 ${simulationChannel}`, 'Saída aberta · dispensando'];
+    simulateButton.innerHTML = '<svg class="icon"><use href="#i-servo"/></svg>Simulando…';
+    const states = [`QR Code lido, doce ${simulationChannel} escolhido`, 'Pedido enviado pelo Wi-Fi', `ESP32 girando o SG90 ${simulationChannel}`, 'Saída aberta, liberando o doce'];
     function stage(index) {
       sequenceSteps.forEach((step, i) => {
         step.classList.toggle('running', i === index);
@@ -213,7 +213,7 @@
       running = false;
       simulationPanel.classList.remove('dispensing');
       sequenceSteps.forEach(step => { step.classList.remove('running'); step.classList.add('completed'); });
-      simulationState.textContent = `Ciclo concluído · saída ${simulationChannel} fechada`;
+      simulationState.textContent = `Pronto. Saída ${simulationChannel} fechada`;
       simulateButton.disabled = false;
       simulateButton.innerHTML = '<svg class="icon"><use href="#i-repeat"/></svg>Simular novamente';
       simulationTimers = [];
